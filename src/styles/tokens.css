@@ -1,0 +1,59 @@
+:root {
+  /* Warm cream & sage palette */
+  --bg: #f6efe3;
+  --card: #fff9f0;
+  --card-soft: #faf3e8;
+  --sage: #a9c3b4;
+  --sage-soft: #dce7e0;
+  --green: #2f5d50;
+  --green-soft: rgba(47, 93, 80, 0.12);
+  --peach: #f2c4ae;
+  --peach-soft: rgba(242, 196, 174, 0.42);
+  --butter: #f4d58d;
+  --butter-soft: rgba(244, 213, 141, 0.45);
+
+  /* Primary text & solid buttons */
+  --ink: #2b241f;
+  --ink-muted: #5c524a;
+  --ink-soft: rgba(43, 36, 31, 0.08);
+  --ink-border: rgba(43, 36, 31, 0.12);
+
+  /* Readable syntax ink shades on ivory (WCAG AA+ >= 6.8:1) */
+  --tok-kw: #7f3e28;
+  --tok-fn: #2f5d50;
+  --tok-str: #6e5418;
+  --tok-com: #5c524a;
+  --error: #8c2d23;
+
+  /* Frosted translucent glass (only where content sits behind it) */
+  --frost-nav: rgba(246, 239, 227, 0.72);
+  --frost-card: rgba(255, 249, 240, 0.74);
+  --frost-border: rgba(255, 255, 255, 0.7);
+  --frost-border-soft: rgba(255, 255, 255, 0.55);
+
+  /* Soft, warm, natural shadows tinted from #2B241F */
+  --shadow-sm: 0 2px 6px rgba(43, 36, 31, 0.06), 0 1px 2px rgba(43, 36, 31, 0.04);
+  --shadow-md: 0 10px 28px -12px rgba(43, 36, 31, 0.14), 0 3px 10px -4px rgba(43, 36, 31, 0.07);
+  --shadow-lg: 0 22px 48px -20px rgba(43, 36, 31, 0.18), 0 6px 16px -6px rgba(43, 36, 31, 0.08);
+
+  /* Typography: Plus Jakarta Sans for UI/text, JetBrains Mono strictly for code */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii (rounded, tactile) */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  /* Calm motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms;
+  --t-med: 240ms;
+  --t-enter: 460ms;
+
+  /* Layout */
+  --container-max: 1160px;
+  --header-h: 72px;
+}
