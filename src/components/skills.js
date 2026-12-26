@@ -50,7 +50,7 @@ export function renderSkills(skills) {
             <div>
               <h3 class="skills-zone-label">${escapeHtml(skills.projectStackNote)}</h3>
               <p class="skills-stack-copy">
-                Tools I worked with while putting together Smriti, from frontend to hosting
+                Tools my team VISION and I used while building Smriti, from frontend to hosting
               </p>
             </div>
             <div class="skills-chip-wrap">${stackChips}</div>

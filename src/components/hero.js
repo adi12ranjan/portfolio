@@ -28,7 +28,7 @@ export function renderHero(profile, links, heroImageUrl = '') {
             </div>
 
             <div class="hero-actions hero-reveal">
-              <a href="#smriti" class="btn btn-primary">
+              <a href="#creations" class="btn btn-primary">
                 <span>View projects</span>
                 ${renderIcon('arrow-down-right', 'lucide')}
               </a>

@@ -654,7 +654,531 @@
 }
 
 /* ==========================================================
-   FEATURED PROJECT: SMRITI (One Large Showcase + Tabs)
+   CREATIONS (Compact side-by-side cards + expandable details)
+   ========================================================== */
+.creations-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .creations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+.creation-card {
+  padding: 24px 20px;
+  border-radius: var(--radius-xl);
+  background-color: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  transition: box-shadow var(--t-med) var(--ease);
+}
+
+@media (min-width: 768px) {
+  .creation-card {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 960px) {
+  .creation-card.is-expanded {
+    grid-column: 1 / -1;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .creation-card.is-expanded .creation-card-top {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 36px;
+    align-items: center;
+  }
+}
+
+.creation-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.creation-media {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg);
+  border: 1px solid var(--ink-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.creation-media--browser {
+  min-height: 220px;
+}
+
+.creation-media--phone {
+  min-height: 220px;
+  background-color: var(--sage-soft);
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 960px) {
+  .creation-media {
+    min-height: 310px;
+  }
+}
+
+/* Compact browser thumbnail for web apps (Smriti) */
+.mini-browser {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--ink-border);
+  background-color: var(--card);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.mini-browser-chrome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding-inline: 12px;
+  background-color: var(--sage-soft);
+  border-bottom: 1px solid var(--ink-border);
+}
+
+.mini-browser-url {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  padding-inline: 8px;
+  border-radius: 6px;
+  background-color: var(--card);
+  border: 1px solid var(--ink-border);
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-browser-body {
+  min-height: 152px;
+  display: flex;
+  align-items: stretch;
+}
+
+.mini-browser-body img {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+}
+
+.mini-smriti-preview {
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--bg);
+}
+
+.mini-smriti-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mini-smriti-brand {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mini-smriti-clock {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mini-smriti-time {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-smriti-date {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.mini-smriti-langs {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+/* Phone-shaped frame for Android apps (Mera Udhaar) */
+.phone-frame {
+  width: 146px;
+  border-radius: 24px;
+  padding: 7px;
+  background-color: var(--ink);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.phone-frame--detail {
+  width: 220px;
+  border-radius: 30px;
+  padding: 9px;
+  gap: 6px;
+}
+
+.phone-notch {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: rgba(255, 249, 240, 0.28);
+}
+
+.phone-screen {
+  width: 100%;
+  aspect-ratio: 720 / 1519;
+  border-radius: 17px;
+  background-color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-frame--detail .phone-screen {
+  border-radius: 21px;
+}
+
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.phone-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background-color: rgba(255, 249, 240, 0.85);
+  border: 1px solid var(--frost-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.phone-tab {
+  height: 28px;
+  padding-inline: 11px;
+  border-radius: 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.phone-tab:hover {
+  color: var(--ink);
+}
+
+.phone-tab[aria-selected='true'] {
+  background-color: var(--ink);
+  color: var(--card);
+}
+
+.udhaar-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone-shot-caption {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.phone-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 14px 12px;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.phone-placeholder-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.phone-placeholder-sub {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.phone-placeholder-sub code {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--green);
+}
+
+.phone-home-bar {
+  width: 52px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: rgba(255, 249, 240, 0.35);
+}
+
+/* Card summary text & actions */
+.creation-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.creation-label {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--sage-soft);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.creation-name {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.creation-oneline {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.creation-tech-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.creation-key-list {
+  list-style: none;
+  margin: 4px 0 6px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.creation-key-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.creation-key-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--sage);
+}
+
+.creation-key-dot--peach {
+  background-color: var(--peach);
+}
+
+.creation-key-dot--butter {
+  background-color: var(--butter);
+}
+
+.creation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.creation-link-btn {
+  height: 46px;
+}
+
+.creation-toggle-icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* Expandable details area */
+.creation-details {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ink-border);
+}
+
+.creation-details[hidden] {
+  display: none;
+}
+
+.udhaar-detail-top {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 36px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .udhaar-detail-top {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: 32px;
+  }
+}
+
+.udhaar-detail-copy {
+  display: grid;
+  gap: 16px;
+}
+
+.udhaar-shots-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Team VISION credit block inside Smriti expanded view */
+.team-card {
+  margin-bottom: 36px;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg);
+  border: 1px solid var(--ink-border);
+  display: grid;
+  gap: 14px;
+}
+
+.team-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.team-card-head .story-label {
+  margin: 0;
+}
+
+.team-card-sub {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.team-row {
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .team-row {
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+.team-role-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.team-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.team-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: var(--card);
+  border: 1px solid var(--ink-border);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.team-chip--leader {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* ==========================================================
+   FEATURED PROJECT: SMRITI (Expanded Showcase & Shared Styles)
    ========================================================== */
 .smriti-stage {
   padding: 28px 20px;

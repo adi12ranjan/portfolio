@@ -13,7 +13,7 @@ import { renderHeader, initHeader } from './components/header.js';
 import { renderHero, initHeroTyper } from './components/hero.js';
 import { renderAbout } from './components/about.js';
 import { renderSkills } from './components/skills.js';
-import { renderProject, initProjectTabs } from './components/project.js';
+import { renderCreations, initCreations } from './components/project.js';
 import { renderJourney } from './components/journey.js';
 import { renderContact, initContactForm } from './components/contact.js';
 import { runIntro } from './components/intro.js';
@@ -97,7 +97,7 @@ function mountApp() {
       ${renderHero(PORTFOLIO.profile, PORTFOLIO.links, HERO_IMAGE_URL)}
       ${renderAbout(PORTFOLIO.about)}
       ${renderSkills(PORTFOLIO.skills)}
-      ${renderProject(PORTFOLIO.featuredProject)}
+      ${renderCreations(PORTFOLIO.creations)}
       ${renderJourney(PORTFOLIO.journey)}
       ${renderContact(PORTFOLIO.contact, PORTFOLIO.links)}
     </main>
@@ -105,7 +105,7 @@ function mountApp() {
   `;
 
   initHeader();
-  initProjectTabs(PORTFOLIO.featuredProject);
+  initCreations(PORTFOLIO.creations);
   initContactForm(PORTFOLIO.contact);
   initMiniTerminal(PORTFOLIO);
   initScrollProgress();

@@ -103,7 +103,7 @@ export function initMiniTerminal(data) {
             '  help      — list commands',
             '  about     — who I am',
             '  skills    — core skills &amp; Smriti tech stack',
-            '  projects  — featured project (Smriti)',
+            '  projects  — creations (Smriti, Mera Udhaar)',
             '  contact   — links &amp; contact section',
             '  clear     — clear terminal output',
             '  exit      — close terminal'
@@ -124,18 +124,33 @@ export function initMiniTerminal(data) {
       }
 
       case 'projects': {
-        const p = data.featuredProject;
-        const lines = [
-          `${escapeHtml(p.name)} — ${escapeHtml(p.tagline)}`,
-          `Code: <a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.codeUrl)}</a>`
-        ];
-        if (isFilled(p.liveUrl)) {
-          lines.push(
-            `Live: <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.liveUrl)}</a>`
-          );
-        }
-        lines.push(`Tech: ${escapeHtml(p.tech.map((t) => t.name).join(', '))}`);
-        return { html: lines.join('\n') };
+        const items = data.creations?.items || [];
+        const blocks = items.map((p) => {
+          const lines = [`${escapeHtml(p.name)} — ${escapeHtml(p.label)}`];
+          if (isFilled(p.codeUrl)) {
+            lines.push(
+              `  Code: <a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.codeUrl)}</a>`
+            );
+          }
+          if (isFilled(p.liveUrl)) {
+            lines.push(
+              `  Live: <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.liveUrl)}</a>`
+            );
+          }
+          if (isFilled(p.apkUrl)) {
+            lines.push(
+              `  APK:  <a href="${escapeHtml(p.apkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.apkUrl)}</a>`
+            );
+          }
+          if (p.team) {
+            lines.push(`  Built by: ${escapeHtml(p.team.name)} (Lead: ${escapeHtml(p.team.leader)})`);
+            lines.push(`  Members:  ${escapeHtml(p.team.members.join(', '))}`);
+          }
+          lines.push(`  Tech: ${escapeHtml(p.tech.map((t) => t.name).join(', '))}`);
+          return lines.join('\n');
+        });
+        blocks.push('<a href="#creations" id="term-jump-creations">Jump to Creations section</a>');
+        return { html: blocks.join('\n\n') };
       }
 
       case 'contact': {
@@ -191,6 +206,10 @@ export function initMiniTerminal(data) {
     const jumpLink = document.getElementById('term-jump-contact');
     if (jumpLink) {
       jumpLink.addEventListener('click', () => close());
+    }
+    const jumpCreations = document.getElementById('term-jump-creations');
+    if (jumpCreations) {
+      jumpCreations.addEventListener('click', () => close());
     }
   }
 

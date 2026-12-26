@@ -4,7 +4,7 @@ import { renderIcon } from './icons.js';
 const NAV_ITEMS = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Smriti', href: '#smriti' },
+  { label: 'Creations', href: '#creations' },
   { label: 'Journey', href: '#journey' },
   { label: 'Contact', href: '#contact' }
 ];

@@ -81,7 +81,7 @@ function renderSmritiPreview(id) {
         </div>
 
         <div class="smriti-ui-foot">
-          <span>No scores fabricated — structure preview</span>
+          <span>Structure preview</span>
           <span>Readable buttons &amp; spacing</span>
         </div>
       </div>
@@ -134,12 +134,359 @@ function renderSmritiPreview(id) {
   `;
 }
 
-export function renderProject(project) {
-  const hasLive = isFilled(project.liveUrl);
-  const hasCode = isFilled(project.codeUrl);
-  const shots = project.screenshots;
+function renderCardThumbnail(item) {
+  const firstShot = item.screenshots?.[0];
 
-  const techPills = project.tech
+  if (item.frameType === 'phone') {
+    const shots = item.screenshots || [];
+    const firstShot = shots[0];
+    const hasImg = firstShot && isFilled(firstShot.src);
+    const hasMultiple = shots.length > 1;
+    const switcher = hasMultiple
+      ? `<div class="phone-tabs" role="tablist" aria-label="${escapeHtml(item.name)} screenshots">
+          ${shots
+            .map(
+              (shot, idx) => `
+                <button
+                  type="button"
+                  class="phone-tab"
+                  role="tab"
+                  aria-selected="${idx === 0 ? 'true' : 'false'}"
+                  data-phone-project="${escapeHtml(item.id)}"
+                  data-phone-src="${escapeHtml(shot.src)}"
+                  data-phone-alt="${escapeHtml(shot.alt)}"
+                  data-phone-title="${escapeHtml(shot.title)}"
+                >
+                  ${escapeHtml(shot.tabLabel || shot.title)}
+                </button>
+              `
+            )
+            .join('')}
+        </div>`
+      : '';
+
+    return `
+      <div class="creation-media creation-media--phone">
+        <div class="phone-frame">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            ${
+              hasImg
+                ? `<img class="phone-active-img" data-phone-img="${escapeHtml(item.id)}" src="${escapeHtml(firstShot.src)}" alt="${escapeHtml(firstShot.alt)}" loading="lazy" />`
+                : `
+                  <div class="phone-placeholder">
+                    <div class="icon-tile icon-tile--sage">${renderIcon('smartphone', 'lucide')}</div>
+                    <span class="phone-placeholder-title">Screenshot placeholder</span>
+                    <span class="phone-placeholder-sub">Add app images in <code>/public/udhaar/</code></span>
+                  </div>
+                `
+            }
+          </div>
+          <div class="phone-home-bar" aria-hidden="true"></div>
+        </div>
+        ${switcher}
+      </div>
+    `;
+  }
+
+  const hasImg = firstShot && isFilled(firstShot.src);
+  const now = new Date();
+  const timeStr = new Intl.DateTimeFormat('en-IN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+  }).format(now);
+  const dateStr = new Intl.DateTimeFormat('en-IN', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short'
+  }).format(now);
+
+  return `
+    <div class="creation-media creation-media--browser">
+      <div class="mini-browser">
+        <div class="mini-browser-chrome">
+          <div class="browser-dots" aria-hidden="true">
+            <span class="browser-dot browser-dot--peach"></span>
+            <span class="browser-dot browser-dot--butter"></span>
+            <span class="browser-dot"></span>
+          </div>
+          <div class="mini-browser-url">${escapeHtml(firstShot?.urlLabel || item.name.toLowerCase())}</div>
+        </div>
+        <div class="mini-browser-body">
+          ${
+            hasImg
+              ? `<img src="${escapeHtml(firstShot.src)}" alt="${escapeHtml(firstShot.alt)}" loading="lazy" />`
+              : `
+                <div class="mini-smriti-preview">
+                  <div class="mini-smriti-top">
+                    <span class="mini-smriti-brand">Smriti</span>
+                    <span class="smriti-ui-pill">Voice ready</span>
+                  </div>
+                  <div class="mini-smriti-clock">
+                    <span class="mini-smriti-time">${escapeHtml(timeStr)}</span>
+                    <span class="mini-smriti-date">${escapeHtml(dateStr)}</span>
+                  </div>
+                  <div class="mini-smriti-langs">EN · HI · BN · AS · MNI</div>
+                </div>
+              `
+          }
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderActionLinks(item) {
+  const buttons = [];
+
+  if (isFilled(item.liveUrl)) {
+    buttons.push(`
+      <a href="${escapeHtml(item.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary creation-link-btn">
+        <span>Live demo</span>
+        ${renderIcon('external-link', 'lucide')}
+      </a>
+    `);
+  }
+
+  if (isFilled(item.codeUrl)) {
+    buttons.push(`
+      <a href="${escapeHtml(item.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary creation-link-btn">
+        ${renderIcon('github', 'simple')}
+        <span>View code</span>
+      </a>
+    `);
+  }
+
+  if (isFilled(item.apkUrl)) {
+    buttons.push(`
+      <a href="${escapeHtml(item.apkUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary creation-link-btn">
+        ${renderIcon('download', 'lucide')}
+        <span>Download APK</span>
+      </a>
+    `);
+  }
+
+  return buttons.join('');
+}
+
+function renderExpandedDetails(item) {
+  const featureItems = item.features
+    .map(
+      (feat) => `
+        <li class="feature-item">
+          <div class="icon-tile icon-tile--${escapeHtml(feat.tint || 'sage')}">
+            ${renderIcon(feat.icon, 'lucide')}
+          </div>
+          <div>
+            <h5 class="feature-title">${escapeHtml(feat.title)}</h5>
+            <p class="feature-desc">${escapeHtml(feat.description)}</p>
+          </div>
+        </li>
+      `
+    )
+    .join('');
+
+  if (item.frameType === 'browser' && item.screenshots?.length > 1) {
+    const firstShot = item.screenshots[0];
+    const tabsMarkup = item.screenshots
+      .map(
+        (shot, idx) => `
+          <button
+            type="button"
+            class="showcase-tab"
+            role="tab"
+            id="${escapeHtml(item.id)}-tab-${escapeHtml(shot.id)}"
+            aria-selected="${idx === 0 ? 'true' : 'false'}"
+            aria-controls="${escapeHtml(item.id)}-panel"
+            data-project-id="${escapeHtml(item.id)}"
+            data-shot-id="${escapeHtml(shot.id)}"
+          >
+            ${escapeHtml(shot.tabLabel || shot.title)}
+          </button>
+        `
+      )
+      .join('');
+
+    const initialBody = isFilled(firstShot.src)
+      ? `<img src="${escapeHtml(firstShot.src)}" alt="${escapeHtml(firstShot.alt)}" />`
+      : renderSmritiPreview(firstShot.id);
+
+    return `
+      <div class="showcase-wrap">
+        <div class="showcase-bar">
+          <div class="showcase-tabs" role="tablist" aria-label="${escapeHtml(item.name)} screen views">
+            ${tabsMarkup}
+          </div>
+          <span class="showcase-note" id="${escapeHtml(item.id)}-caption">
+            ${escapeHtml(firstShot.title)}${isFilled(firstShot.src) ? '' : ' · UI preview'}
+          </span>
+        </div>
+
+        <div class="large-browser">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true">
+              <span class="browser-dot browser-dot--peach"></span>
+              <span class="browser-dot browser-dot--butter"></span>
+              <span class="browser-dot"></span>
+            </div>
+            <div class="browser-url" id="${escapeHtml(item.id)}-url">${escapeHtml(firstShot.urlLabel || '')}</div>
+          </div>
+          <div
+            class="large-browser-viewport"
+            id="${escapeHtml(item.id)}-panel"
+            role="tabpanel"
+            aria-labelledby="${escapeHtml(item.id)}-tab-${escapeHtml(firstShot.id)}"
+          >
+            ${initialBody}
+          </div>
+        </div>
+      </div>
+
+      ${
+        item.problem || item.solution
+          ? `<div class="project-story">
+              ${
+                item.problem
+                  ? `<div class="story-card">
+                      <h4 class="story-label">${item.team ? 'Why we built it' : 'Why I built it'}</h4>
+                      <p>${escapeHtml(item.problem)}</p>
+                    </div>`
+                  : ''
+              }
+              ${
+                item.solution
+                  ? `<div class="story-card story-card--sage">
+                      <h4 class="story-label">${item.team ? 'What we built' : 'What I built'}</h4>
+                      <p>${escapeHtml(item.solution)}</p>
+                    </div>`
+                  : ''
+              }
+            </div>`
+          : ''
+      }
+
+      ${
+        item.team
+          ? `<div class="team-card">
+              <div class="team-card-head">
+                <h4 class="story-label">${escapeHtml(item.team.name)}</h4>
+                <span class="team-card-sub">Team project</span>
+              </div>
+              <div class="team-row">
+                <span class="team-role-label">Team leader</span>
+                <div class="team-chips">
+                  <span class="team-chip team-chip--leader">${escapeHtml(item.team.leader)}</span>
+                </div>
+              </div>
+              <div class="team-row">
+                <span class="team-role-label">Members</span>
+                <div class="team-chips">
+                  ${item.team.members
+                    .map((member) => `<span class="team-chip">${escapeHtml(member)}</span>`)
+                    .join('')}
+                </div>
+              </div>
+            </div>`
+          : ''
+      }
+
+      <h4 class="project-subhead">
+        <span>All features</span>
+        <span class="project-subhead-note">${item.features.length} features</span>
+      </h4>
+      <ul class="features-list">${featureItems}</ul>
+    `;
+  }
+
+  // Phone-app expanded details (e.g., Mera Udhaar)
+  const shots = item.screenshots || [];
+  const firstPhoneShot = shots[0];
+  const hasMultiplePhone = shots.length > 1;
+  const shotsHtml = firstPhoneShot
+    ? `
+      <div class="udhaar-gallery">
+        <div class="phone-frame phone-frame--detail">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <div class="phone-screen">
+            ${
+              isFilled(firstPhoneShot.src)
+                ? `<img class="phone-active-img" data-phone-img="${escapeHtml(item.id)}-detail" src="${escapeHtml(firstPhoneShot.src)}" alt="${escapeHtml(firstPhoneShot.alt)}" loading="lazy" />`
+                : `
+                  <div class="phone-placeholder">
+                    <div class="icon-tile icon-tile--peach">${renderIcon('smartphone', 'lucide')}</div>
+                    <span class="phone-placeholder-title">${escapeHtml(firstPhoneShot.title || 'App screen')}</span>
+                    <span class="phone-placeholder-sub">Add screenshots to <code>/public/udhaar/</code></span>
+                  </div>
+                `
+            }
+          </div>
+          <div class="phone-home-bar" aria-hidden="true"></div>
+        </div>
+        ${
+          hasMultiplePhone
+            ? `<div class="phone-tabs" role="tablist" aria-label="${escapeHtml(item.name)} detail screenshots">
+                ${shots
+                  .map(
+                    (shot, idx) => `
+                      <button
+                        type="button"
+                        class="phone-tab"
+                        role="tab"
+                        aria-selected="${idx === 0 ? 'true' : 'false'}"
+                        data-phone-project="${escapeHtml(item.id)}-detail"
+                        data-phone-src="${escapeHtml(shot.src)}"
+                        data-phone-alt="${escapeHtml(shot.alt)}"
+                        data-phone-title="${escapeHtml(shot.title)}"
+                      >
+                        ${escapeHtml(shot.tabLabel || shot.title)}
+                      </button>
+                    `
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
+        <span class="phone-shot-caption" data-phone-caption="${escapeHtml(item.id)}-detail">${escapeHtml(firstPhoneShot.title || '')}</span>
+      </div>
+    `
+    : '';
+
+  return `
+    <div class="udhaar-detail-top">
+      <div class="udhaar-detail-copy">
+        ${
+          item.description
+            ? `<div class="story-card">
+                <h4 class="story-label">About the app</h4>
+                <p>${escapeHtml(item.description)}</p>
+              </div>`
+            : ''
+        }
+        ${
+          item.role
+            ? `<div class="story-card story-card--sage">
+                <h4 class="story-label">My role</h4>
+                <p>${escapeHtml(item.role)}</p>
+              </div>`
+            : ''
+        }
+      </div>
+
+      ${shotsHtml ? `<div class="udhaar-shots-wrap">${shotsHtml}</div>` : ''}
+    </div>
+
+    <h4 class="project-subhead">
+      <span>All features</span>
+      <span class="project-subhead-note">${item.features.length} features</span>
+    </h4>
+    <ul class="features-list">${featureItems}</ul>
+  `;
+}
+
+function renderCreationCard(item) {
+  const previewFeatures = item.features.slice(0, 3);
+  const techPills = item.tech
     .map(
       (t) => `
         <span class="tech-pill">
@@ -150,157 +497,169 @@ export function renderProject(project) {
     )
     .join('');
 
-  const tabsMarkup = shots
-    .map(
-      (shot, idx) => `
-        <button
-          type="button"
-          class="showcase-tab"
-          role="tab"
-          id="smriti-tab-${escapeHtml(shot.id)}"
-          aria-selected="${idx === 0 ? 'true' : 'false'}"
-          aria-controls="smriti-panel"
-          data-shot-id="${escapeHtml(shot.id)}"
-        >
-          ${escapeHtml(shot.tabLabel || shot.title)}
-        </button>
-      `
-    )
-    .join('');
-
-  const featureItems = project.features
+  const keyFeaturesMarkup = previewFeatures
     .map(
       (feat) => `
-        <li class="feature-item reveal">
-          <div class="icon-tile icon-tile--${escapeHtml(feat.tint || 'sage')}">
-            ${renderIcon(feat.icon, 'lucide')}
-          </div>
-          <div>
-            <h4 class="feature-title">${escapeHtml(feat.title)}</h4>
-            <p class="feature-desc">${escapeHtml(feat.description)}</p>
-          </div>
+        <li class="creation-key-item">
+          <span class="creation-key-dot creation-key-dot--${escapeHtml(feat.tint || 'sage')}" aria-hidden="true"></span>
+          <span>${escapeHtml(feat.title)}</span>
         </li>
       `
     )
     .join('');
 
-  const firstShot = shots[0];
-  const initialBody = isFilled(firstShot.src)
-    ? `<img src="${escapeHtml(firstShot.src)}" alt="${escapeHtml(firstShot.alt)}" />`
-    : renderSmritiPreview(firstShot.id);
+  const actionLinks = renderActionLinks(item);
 
   return `
-    <section id="smriti" class="section" aria-labelledby="smriti-heading">
-      <div class="container">
-        <div class="smriti-stage reveal">
-          <div class="project-hero">
-            <div>
-              <p class="eyebrow">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                ${escapeHtml(project.label)}
-              </p>
-              <h2 class="project-name" id="smriti-heading">${escapeHtml(project.name)}</h2>
-              <p class="project-tagline">${escapeHtml(project.tagline)}</p>
-            </div>
+    <article class="creation-card reveal" id="creation-${escapeHtml(item.id)}" data-creation-id="${escapeHtml(item.id)}">
+      <div class="creation-card-top">
+        ${renderCardThumbnail(item)}
 
-            <div class="project-actions">
-              ${
-                hasLive
-                  ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                      <span>Live demo</span>
-                      ${renderIcon('external-link', 'lucide')}
-                    </a>`
-                  : ''
-              }
-              ${
-                hasCode
-                  ? `<a href="${escapeHtml(project.codeUrl)}" target="_blank" rel="noopener noreferrer" class="btn ${hasLive ? 'btn-secondary' : 'btn-primary'}">
-                      ${renderIcon('github', 'simple')}
-                      <span>View code</span>
-                    </a>`
-                  : ''
-              }
-            </div>
+        <div class="creation-summary">
+          <div class="creation-meta-row">
+            <span class="creation-label">${escapeHtml(item.label)}</span>
           </div>
+          <h3 class="creation-name">${escapeHtml(item.name)}</h3>
+          <p class="creation-oneline">${escapeHtml(item.oneLine)}</p>
 
-          <div class="project-tech-row" aria-label="Smriti technologies">
+          <div class="creation-tech-row" aria-label="${escapeHtml(item.name)} technologies">
             ${techPills}
           </div>
 
-          <div class="showcase-wrap">
-            <div class="showcase-bar">
-              <div class="showcase-tabs" role="tablist" aria-label="Smriti screen views">
-                ${tabsMarkup}
-              </div>
-              <span class="showcase-note" id="smriti-caption">
-                ${escapeHtml(firstShot.title)} · UI preview
-              </span>
-            </div>
+          <ul class="creation-key-list" aria-label="Key features of ${escapeHtml(item.name)}">
+            ${keyFeaturesMarkup}
+          </ul>
 
-            <div class="large-browser">
-              <div class="browser-chrome">
-                <div class="browser-dots" aria-hidden="true">
-                  <span class="browser-dot browser-dot--peach"></span>
-                  <span class="browser-dot browser-dot--butter"></span>
-                  <span class="browser-dot"></span>
-                </div>
-                <div class="browser-url" id="smriti-url">${escapeHtml(firstShot.urlLabel)}</div>
-              </div>
-              <div
-                class="large-browser-viewport"
-                id="smriti-panel"
-                role="tabpanel"
-                aria-labelledby="smriti-tab-${escapeHtml(firstShot.id)}"
-              >
-                ${initialBody}
-              </div>
-            </div>
+          <div class="creation-actions">
+            <button
+              type="button"
+              class="btn btn-primary creation-toggle"
+              data-toggle-id="${escapeHtml(item.id)}"
+              aria-expanded="false"
+              aria-controls="details-${escapeHtml(item.id)}"
+            >
+              <span class="creation-toggle-text">View details</span>
+              ${renderIcon('chevron-down', 'lucide', 'creation-toggle-icon')}
+            </button>
+            ${actionLinks}
           </div>
+        </div>
+      </div>
 
-          <div class="project-story">
-            <div class="story-card">
-              <h3 class="story-label">Why I built it</h3>
-              <p>${escapeHtml(project.problem)}</p>
-            </div>
-            <div class="story-card story-card--sage">
-              <h3 class="story-label">What I built</h3>
-              <p>${escapeHtml(project.solution)}</p>
-            </div>
+      <div class="creation-details" id="details-${escapeHtml(item.id)}" hidden>
+        <div class="creation-details-inner">
+          ${renderExpandedDetails(item)}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+export function renderCreations(creations) {
+  const cards = creations.items.map((item) => renderCreationCard(item)).join('');
+
+  return `
+    <section id="creations" class="section" aria-labelledby="creations-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Creations</p>
+            <h2 class="section-title" id="creations-heading">${escapeHtml(creations.heading)}</h2>
           </div>
+          <p class="section-subtitle">${escapeHtml(creations.subtitle)}</p>
+        </div>
 
-          <h3 class="project-subhead">
-            <span>What's inside Smriti</span>
-            <span class="project-subhead-note">${project.features.length} features</span>
-          </h3>
-          <ul class="features-list">${featureItems}</ul>
+        <div class="creations-grid">
+          ${cards}
         </div>
       </div>
     </section>
   `;
 }
 
-export function initProjectTabs(project) {
-  const tabs = Array.from(document.querySelectorAll('.showcase-tab'));
-  const panel = document.getElementById('smriti-panel');
-  const urlEl = document.getElementById('smriti-url');
-  const captionEl = document.getElementById('smriti-caption');
-  if (!tabs.length || !panel) return;
+export function initCreations(creations) {
+  // Expand / collapse details toggles
+  document.querySelectorAll('.creation-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-toggle-id');
+      const card = document.getElementById(`creation-${id}`);
+      const details = document.getElementById(`details-${id}`);
+      const label = btn.querySelector('.creation-toggle-text');
+      const icon = btn.querySelector('.creation-toggle-icon');
+      if (!card || !details || !label) return;
 
-  tabs.forEach((tab) => {
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const nextExpanded = !isExpanded;
+
+      btn.setAttribute('aria-expanded', String(nextExpanded));
+      details.hidden = !nextExpanded;
+      card.classList.toggle('is-expanded', nextExpanded);
+      label.textContent = nextExpanded ? 'Hide details' : 'View details';
+      if (icon) {
+        icon.outerHTML = renderIcon(
+          nextExpanded ? 'chevron-up' : 'chevron-down',
+          'lucide',
+          'creation-toggle-icon'
+        );
+      }
+
+      if (nextExpanded) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  });
+
+  // Showcase tabs inside expanded Smriti card
+  document.querySelectorAll('.showcase-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      const id = tab.getAttribute('data-shot-id');
-      const shot = project.screenshots.find((s) => s.id === id);
-      if (!shot) return;
+      const projectId = tab.getAttribute('data-project-id');
+      const shotId = tab.getAttribute('data-shot-id');
+      const project = creations.items.find((p) => p.id === projectId);
+      const shot = project?.screenshots?.find((s) => s.id === shotId);
+      if (!project || !shot) return;
 
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-      panel.setAttribute('aria-labelledby', tab.id);
-      if (urlEl) urlEl.textContent = shot.urlLabel;
+      const siblings = document.querySelectorAll(`.showcase-tab[data-project-id="${projectId}"]`);
+      const panel = document.getElementById(`${projectId}-panel`);
+      const urlEl = document.getElementById(`${projectId}-url`);
+      const captionEl = document.getElementById(`${projectId}-caption`);
+
+      siblings.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      if (panel) {
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.innerHTML = isFilled(shot.src)
+          ? `<img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.alt)}" />`
+          : renderSmritiPreview(shot.id);
+      }
+      if (urlEl) urlEl.textContent = shot.urlLabel || '';
       if (captionEl) {
         captionEl.textContent = isFilled(shot.src) ? shot.title : `${shot.title} · UI preview`;
       }
-      panel.innerHTML = isFilled(shot.src)
-        ? `<img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.alt)}" />`
-        : renderSmritiPreview(shot.id);
+    });
+  });
+
+  // Phone screenshot switchers (Mera Udhaar card + expanded gallery)
+  document.querySelectorAll('.phone-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const group = tab.getAttribute('data-phone-project');
+      const src = tab.getAttribute('data-phone-src');
+      const alt = tab.getAttribute('data-phone-alt') || '';
+      const title = tab.getAttribute('data-phone-title') || '';
+      if (!group || !src) return;
+
+      document
+        .querySelectorAll(`.phone-tab[data-phone-project="${group}"]`)
+        .forEach((btn) => btn.setAttribute('aria-selected', String(btn === tab)));
+
+      const img = document.querySelector(`[data-phone-img="${group}"]`);
+      if (img) {
+        img.setAttribute('src', src);
+        img.setAttribute('alt', alt);
+      }
+
+      const cap = document.querySelector(`[data-phone-caption="${group}"]`);
+      if (cap) {
+        cap.textContent = title;
+      }
     });
   });
 }
