@@ -1,8 +1,14 @@
 # Aditya Ranjan — Portfolio
 
-Personal portfolio website for Aditya Ranjan, a first-year B.Tech CSE student at NERIST (North Eastern Regional Institute of Science and Technology).
+Personal portfolio website for Aditya Ranjan, a first-year B.Tech CSE student at NERIST (North Eastern Regional Institute of Science and Technology) building web and mobile projects.
 
-It features a light-cream C++ opening animation, Hero, About (plain text alongside a Python class), Skills, a showcase for [Smriti](https://github.com/adi12ranjan/Smriti), Journey, a Formspree-connected Contact form, and an interactive mini terminal (press `` ` `` or click **Terminal**).
+It features a light-cream C++ opening animation, Hero, About (plain text alongside a Python class), grouped Skills (`Languages`, `Web`, `Mobile`, `Data and cloud`, `Tools`), a **Creations** section covering:
+
+- **[Smriti](https://github.com/adi12ranjan/Smriti)** — voice-first web app for cognitive care built with Team VISION (`TypeScript`, `React`, `Next.js`, `Tailwind CSS`, `Firebase`, `Web Speech API`, `Vercel`)
+- **Mera Udhaar** — offline-first Android app for shopkeepers (`TypeScript`, `React Native`, `Expo`, `SQLite`, `Google Drive API`, `EAS Build`)
+- **[Coach](https://coach-pwa-qa.4adityaranjan.workers.dev/)** — progressive web app for coaching institutes
+
+It also includes a Journey timeline, a Formspree-connected Contact form, and an interactive mini terminal (press `` ` `` or click **Terminal**).
 
 All editable content lives in `src/data.js`.
 
@@ -13,7 +19,7 @@ All editable content lives in `src/data.js`.
 - GSAP + ScrollTrigger
 - Lucide icons & Simple Icons
 - Formspree (contact form)
-- Deployed/deployable on Vercel
+- Deployable on Cloudflare Workers static assets (`wrangler.jsonc`) and Vercel (`vercel.json`)
 
 ## Run locally
 

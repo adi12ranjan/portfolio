@@ -525,30 +525,88 @@
 /* ==========================================================
    SKILLS (Asymmetric Two-Zone Bento — NO 3 identical row)
    ========================================================== */
-.skills-bento {
+.skills-groups-grid {
   display: grid;
-  gap: 24px;
-  align-items: stretch;
-}
-
-@media (min-width: 960px) {
-  .skills-bento {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
-    gap: 28px;
-  }
-}
-
-.skills-core-card {
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
   gap: 20px;
+  grid-template-columns: 1fr;
 }
 
 @media (min-width: 768px) {
-  .skills-core-card {
-    padding: 36px;
+  .skills-groups-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
+}
+
+@media (min-width: 1080px) {
+  .skills-groups-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .skills-group-card--wide {
+    grid-column: span 2;
+  }
+}
+
+.skills-group-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skills-tile-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+  background-color: var(--bg);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.skill-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.skill-tile-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.skill-tile-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.skill-tile-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.skill-tile-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.skill-tile-note {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
 }
 
 .skills-zone-label {
@@ -663,10 +721,10 @@
   align-items: start;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1080px) {
   .creations-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
   }
 }
 
@@ -685,13 +743,18 @@
 
 @media (min-width: 768px) {
   .creation-card {
-    padding: 32px;
+    padding: 28px;
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1080px) {
+  .creation-card {
+    padding: 24px;
+  }
+
   .creation-card.is-expanded {
     grid-column: 1 / -1;
+    padding: 32px;
     box-shadow: var(--shadow-lg);
   }
 
@@ -732,9 +795,9 @@
   gap: 12px;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1080px) {
   .creation-media {
-    min-height: 310px;
+    min-height: 292px;
   }
 }
 
@@ -984,6 +1047,13 @@
   min-width: 0;
 }
 
+.creation-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .creation-label {
   display: inline-block;
   padding: 4px 12px;
@@ -992,6 +1062,42 @@
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--green);
+}
+
+.creation-type-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--butter-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tok-str);
+}
+
+.browser-placeholder-box {
+  width: 100%;
+  min-height: 164px;
+  padding: 20px 16px;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.browser-placeholder-box--lg {
+  min-height: 280px;
+  padding: 36px 24px;
+}
+
+.coach-detail-top {
+  margin-bottom: 32px;
+}
+
+.large-browser-viewport--placeholder {
+  min-height: 280px;
 }
 
 .creation-name {
@@ -1027,16 +1133,18 @@
 
 .creation-key-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
+  line-height: 1.45;
   color: var(--ink);
 }
 
 .creation-key-dot {
   width: 8px;
   height: 8px;
+  margin-top: 6px;
   border-radius: 50%;
   flex-shrink: 0;
   background-color: var(--sage);

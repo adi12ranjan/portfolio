@@ -14,12 +14,13 @@ export const PORTFOLIO = {
     degree: 'B.Tech in Computer Science & Engineering',
     year: 'First year',
     tagline:
-      "I study Computer Science at NERIST. Right now I'm learning C++, Python, and web development, and sharing what I build along the way.",
+      "I study Computer Science at NERIST. I build web and mobile projects while learning C++, Python, and web fundamentals.",
     heroRotatingLines: [
-      'print("Learning C++ one problem at a time")',
-      'print("Writing small tools in Python")',
-      'print("Building web apps with care")',
-      'print("My team VISION and I built Smriti")'
+      'print("Building web apps and Android apps")',
+      'print("Learning C++ and Python")',
+      'print("My team VISION and I built Smriti")',
+      'print("Built Mera Udhaar offline Android app")',
+      'print("Built Coach progressive web app")'
     ]
   },
 
@@ -48,8 +49,8 @@ export const PORTFOLIO = {
     plainTitle: 'A little about me',
     paragraphs: [
       "I'm Aditya Ranjan, a first-year B.Tech CSE student at NERIST (North Eastern Regional Institute of Science and Technology).",
-      'Most of my time goes into learning C++, Python, and web development by writing code and building small projects.',
-      'My team VISION and I built Smriti, a voice-first web app designed to support elderly people with dementia and their caregivers.'
+      'I build web and mobile projects while strengthening my fundamentals in C++, Python, HTML, CSS, and JavaScript.',
+      'My team VISION and I built Smriti for cognitive care, and on my own I built Mera Udhaar (an offline Android app) and Coach (a progressive web app).'
     ],
     pythonLines: [
       'class Aditya:',
@@ -57,47 +58,60 @@ export const PORTFOLIO = {
       '    degree = "B.Tech CSE"',
       '    year = "1st year"',
       '    institute = "NERIST"',
-      '    skills = ["C++", "Python", "Web Development"]',
-      '    project = "Smriti"',
+      '    languages = ["C++", "Python"]',
+      '    web = ["HTML", "CSS", "JavaScript"]',
+      '    builds = ["Web apps", "Android apps"]',
+      '    creations = ["Smriti", "Mera Udhaar", "Coach"]',
       '    github = "github.com/adi12ranjan"'
     ]
   },
 
   skills: {
     heading: 'Skills',
-    subtitle: 'Languages I practise every week and the tools I picked up while building Smriti',
-    core: [
+    subtitle: 'Languages I have learned and the technologies used across my projects',
+    groups: [
       {
-        name: 'C++',
-        icon: 'cplusplus',
-        iconSource: 'simple',
-        note: 'Core language I study and practise in class and on problems',
-        tint: 'peach'
+        title: 'Languages',
+        items: [
+          { name: 'C++', icon: 'cplusplus', iconSource: 'simple', note: 'Learned', tint: 'peach' },
+          { name: 'Python', icon: 'python', iconSource: 'simple', note: 'Learned', tint: 'butter' },
+          { name: 'TypeScript', icon: 'typescript', iconSource: 'simple', note: 'Smriti, Mera Udhaar', tint: 'sage' }
+        ]
       },
       {
-        name: 'Python',
-        icon: 'python',
-        iconSource: 'simple',
-        note: 'My go-to language for quick scripts and trying out ideas',
-        tint: 'butter'
+        title: 'Web',
+        items: [
+          { name: 'HTML', icon: 'html5', iconSource: 'simple', note: 'Web', tint: 'peach' },
+          { name: 'CSS', icon: 'css3', iconSource: 'simple', note: 'Web', tint: 'sage' },
+          { name: 'JavaScript', icon: 'javascript', iconSource: 'simple', note: 'Web', tint: 'butter' },
+          { name: 'React', icon: 'react', iconSource: 'simple', note: 'Smriti', tint: 'sage' },
+          { name: 'Next.js', icon: 'nextdotjs', iconSource: 'simple', note: 'Smriti', tint: 'butter' },
+          { name: 'Tailwind CSS', icon: 'tailwindcss', iconSource: 'simple', note: 'Smriti', tint: 'peach' },
+          { name: 'Web Speech API', icon: 'mic', iconSource: 'lucide', note: 'Smriti', tint: 'sage' }
+        ]
       },
       {
-        name: 'Web Development',
-        icon: 'globe',
-        iconSource: 'lucide',
-        note: 'HTML, CSS, and JavaScript for putting projects on the web',
-        tint: 'sage'
+        title: 'Mobile',
+        items: [
+          { name: 'React Native', icon: 'react', iconSource: 'simple', note: 'Mera Udhaar', tint: 'sage' },
+          { name: 'Expo', icon: 'expo', iconSource: 'simple', note: 'Mera Udhaar', tint: 'butter' }
+        ]
+      },
+      {
+        title: 'Data and cloud',
+        items: [
+          { name: 'Firebase', icon: 'firebase', iconSource: 'simple', note: 'Smriti', tint: 'butter' },
+          { name: 'SQLite', icon: 'sqlite', iconSource: 'simple', note: 'Mera Udhaar', tint: 'sage' },
+          { name: 'Google Drive API', icon: 'googledrive', iconSource: 'simple', note: 'Mera Udhaar', tint: 'peach' }
+        ]
+      },
+      {
+        title: 'Tools',
+        items: [
+          { name: 'EAS Build', icon: 'android', iconSource: 'simple', note: 'Mera Udhaar', tint: 'sage' },
+          { name: 'Vercel', icon: 'vercel', iconSource: 'simple', note: 'Smriti', tint: 'butter' }
+        ]
       }
-    ],
-    projectStackNote: 'Used to build Smriti',
-    projectStack: [
-      { name: 'Next.js', icon: 'nextdotjs', iconSource: 'simple' },
-      { name: 'React', icon: 'react', iconSource: 'simple' },
-      { name: 'TypeScript', icon: 'typescript', iconSource: 'simple' },
-      { name: 'Tailwind CSS', icon: 'tailwindcss', iconSource: 'simple' },
-      { name: 'Firebase', icon: 'firebase', iconSource: 'simple' },
-      { name: 'Web Speech API', icon: 'mic', iconSource: 'lucide' },
-      { name: 'Vercel', icon: 'vercel', iconSource: 'simple' }
     ]
   },
 
@@ -235,7 +249,7 @@ export const PORTFOLIO = {
         label: 'A digital credit ledger for shopkeepers',
         frameType: 'phone',
         oneLine:
-          'An offline Android app that helps shopkeepers record customer credit, search entries and call customers, built with React Native and Expo using AI tools.',
+          'An offline-first Android app that helps shopkeepers record customer credit, calculate amounts by weight and collect payments.',
         description:
           'It replaces the paper udhaar notebook with a simple, searchable list, so shopkeepers can track money customers owe and follow up with a call.',
         codeUrl: '', // Add GitHub URL to show "View code" button
@@ -246,6 +260,7 @@ export const PORTFOLIO = {
           { name: 'Expo', icon: 'expo', iconSource: 'simple' },
           { name: 'TypeScript', icon: 'typescript', iconSource: 'simple' },
           { name: 'SQLite', icon: 'sqlite', iconSource: 'simple' },
+          { name: 'Google Drive API', icon: 'googledrive', iconSource: 'simple' },
           { name: 'EAS Build', icon: 'android', iconSource: 'simple' }
         ],
         problem: '',
@@ -253,41 +268,40 @@ export const PORTFOLIO = {
         role: 'I came up with the idea after looking at how shopkeepers track credit in paper notebooks. I planned the features and design, built the app, tested it on my phone and released the Android APK.',
         features: [
           {
-            title: 'Add customer entries',
-            description: 'Add a customer with name, location, phone number, amount, date and time',
+            title: 'Add, search, edit and delete customer credit records',
+            description: 'Keep customer credit entries organised in one searchable list',
             icon: 'user-plus',
             tint: 'peach'
           },
           {
-            title: 'Search entries',
-            description: 'Search by name, location or phone number',
-            icon: 'search',
-            tint: 'butter'
-          },
-          {
-            title: 'Call from the list',
-            description: 'Call a customer from the list',
+            title: 'Call a customer directly from the app',
+            description: 'Follow up on payments with a single tap from the entry list',
             icon: 'phone',
             tint: 'sage'
           },
           {
-            title: 'Full entry details',
-            description: 'View full details of each entry',
-            icon: 'file-text',
+            title: 'Calculate amounts from weight and minimum or maximum rate per kg, then mark them Paid or Later',
+            description: 'Work out the total from weight and rate per kg and track payment status',
+            icon: 'scale',
             tint: 'butter'
           },
           {
-            title: 'Separate edit mode',
-            description:
-              'Edit or delete in a separate edit mode, which helps prevent accidental changes',
-            icon: 'shield-check',
-            tint: 'peach'
+            title: 'Daily saved entries with totals for weight, received, pending and overall',
+            description: 'Review saved daily totals without manual tallying',
+            icon: 'calendar-days',
+            tint: 'butter'
           },
           {
-            title: 'Fully offline storage',
-            description: 'Works fully offline, with data stored on the phone',
+            title: 'Works offline, with data stored on the phone',
+            description: 'All records stay available on the device without an internet connection',
             icon: 'wifi-off',
             tint: 'sage'
+          },
+          {
+            title: 'Optional Google Drive backup and restore',
+            description: 'Back up and restore ledger data using Google Drive when desired',
+            icon: 'cloud',
+            tint: 'peach'
           }
         ],
         /**
@@ -317,6 +331,58 @@ export const PORTFOLIO = {
             alt: 'Mera Udhaar customer details view showing amount to pay, location, date, time, phone number, and call button'
           }
         ]
+      },
+      {
+        id: 'coach',
+        name: 'Coach',
+        label: 'Coaching management web app',
+        type: 'Progressive Web App (PWA)',
+        frameType: 'browser',
+        oneLine:
+          'A progressive web app for coaching institutes to manage attendance, homework, fees and student alerts.',
+        codeUrl: '',
+        liveUrl: 'https://coach-pwa-qa.4adityaranjan.workers.dev/',
+        apkUrl: '',
+        tech: [],
+        problem: '',
+        solution: '',
+        role: '',
+        features: [
+          {
+            title: 'Attendance',
+            description: 'Track and manage student attendance',
+            icon: 'clipboard-check',
+            tint: 'sage'
+          },
+          {
+            title: 'Homework',
+            description: 'Assign and follow up on homework',
+            icon: 'book-open',
+            tint: 'butter'
+          },
+          {
+            title: 'Fees',
+            description: 'Manage coaching fee records',
+            icon: 'wallet',
+            tint: 'peach'
+          },
+          {
+            title: 'Student alerts',
+            description: 'Share updates and alerts with students',
+            icon: 'bell',
+            tint: 'sage'
+          }
+        ],
+        screenshots: [
+          {
+            id: 'coach-preview',
+            tabLabel: 'Preview',
+            title: 'Coach web app',
+            urlLabel: 'coach / pwa',
+            src: '',
+            alt: 'Coach progressive web app screenshot placeholder'
+          }
+        ]
       }
     ]
   },
@@ -328,6 +394,22 @@ export const PORTFOLIO = {
       {
         tag: 'now',
         tone: 'sage',
+        message: 'Built Coach, a progressive web app for coaching institutes',
+        detail:
+          'A PWA to manage attendance, homework, fees, and student alerts.',
+        meta: 'Progressive Web App (PWA)'
+      },
+      {
+        tag: 'project',
+        tone: 'butter',
+        message: 'Built Mera Udhaar, an offline-first Android app',
+        detail:
+          'Built with React Native, Expo, TypeScript, SQLite, Google Drive API, and EAS Build for shopkeepers to track customer credit.',
+        meta: 'Android app · Offline-first'
+      },
+      {
+        tag: 'team project',
+        tone: 'peach',
         message: 'My team VISION and I built Smriti, a voice-first web app for cognitive care',
         detail:
           'Built with Team VISION using Next.js, React, TypeScript, Tailwind CSS, Firebase, Web Speech API, and Vercel. The source code is up on GitHub.',
@@ -336,14 +418,14 @@ export const PORTFOLIO = {
       {
         tag: 'learning',
         tone: 'butter',
-        message: 'Practising C++, Python, and web development',
+        message: 'Learned C++, Python, HTML, CSS, and JavaScript',
         detail:
-          'Working through core C++ problems, small Python scripts, and frontend projects to get more comfortable building things from scratch.',
-        meta: 'C++ · Python · Web'
+          'Building web and mobile projects while practising core programming fundamentals.',
+        meta: 'C++ · Python · HTML · CSS · JS'
       },
       {
         tag: 'start',
-        tone: 'peach',
+        tone: 'sage',
         message: 'Started B.Tech CSE at NERIST',
         detail:
           'Joined North Eastern Regional Institute of Science and Technology as a first-year Computer Science and Engineering student.',

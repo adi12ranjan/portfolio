@@ -52,7 +52,7 @@ export function renderHero(profile, links, heroImageUrl = '') {
               </li>
               <li class="hero-meta-row">
                 <span class="hero-meta-key">Focus</span>
-                <span class="hero-meta-val">C++, Python, Web Development</span>
+                <span class="hero-meta-val">Web &amp; Android apps · C++, Python</span>
               </li>
               ${
                 githubLink

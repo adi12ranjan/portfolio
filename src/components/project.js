@@ -217,7 +217,8 @@ function renderCardThumbnail(item) {
           ${
             hasImg
               ? `<img src="${escapeHtml(firstShot.src)}" alt="${escapeHtml(firstShot.alt)}" loading="lazy" />`
-              : `
+              : item.id === 'smriti'
+                ? `
                 <div class="mini-smriti-preview">
                   <div class="mini-smriti-top">
                     <span class="mini-smriti-brand">Smriti</span>
@@ -228,6 +229,13 @@ function renderCardThumbnail(item) {
                     <span class="mini-smriti-date">${escapeHtml(dateStr)}</span>
                   </div>
                   <div class="mini-smriti-langs">EN · HI · BN · AS · MNI</div>
+                </div>
+              `
+                : `
+                <div class="browser-placeholder-box">
+                  <div class="icon-tile icon-tile--butter">${renderIcon('layout-dashboard', 'lucide')}</div>
+                  <span class="phone-placeholder-title">Screenshot placeholder</span>
+                  <span class="phone-placeholder-sub">${escapeHtml(item.type || item.label)}</span>
                 </div>
               `
           }
@@ -399,6 +407,44 @@ function renderExpandedDetails(item) {
     `;
   }
 
+  if (item.frameType === 'browser' && (!item.screenshots || item.screenshots.length <= 1)) {
+    const shot = item.screenshots?.[0];
+    const hasImg = shot && isFilled(shot.src);
+    return `
+      <div class="coach-detail-top">
+        <div class="large-browser">
+          <div class="browser-chrome">
+            <div class="browser-dots" aria-hidden="true">
+              <span class="browser-dot browser-dot--peach"></span>
+              <span class="browser-dot browser-dot--butter"></span>
+              <span class="browser-dot"></span>
+            </div>
+            <div class="browser-url">${escapeHtml(shot?.urlLabel || item.name.toLowerCase())}</div>
+          </div>
+          <div class="large-browser-viewport large-browser-viewport--placeholder">
+            ${
+              hasImg
+                ? `<img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.alt)}" />`
+                : `
+                  <div class="browser-placeholder-box browser-placeholder-box--lg">
+                    <div class="icon-tile icon-tile--butter">${renderIcon('layout-dashboard', 'lucide')}</div>
+                    <span class="phone-placeholder-title">Screenshot placeholder</span>
+                    <span class="phone-placeholder-sub">${escapeHtml(item.type || item.label)}</span>
+                  </div>
+                `
+            }
+          </div>
+        </div>
+      </div>
+
+      <h4 class="project-subhead">
+        <span>All features</span>
+        <span class="project-subhead-note">${item.features.length} features</span>
+      </h4>
+      <ul class="features-list">${featureItems}</ul>
+    `;
+  }
+
   // Phone-app expanded details (e.g., Mera Udhaar)
   const shots = item.screenshots || [];
   const firstPhoneShot = shots[0];
@@ -486,7 +532,8 @@ function renderExpandedDetails(item) {
 
 function renderCreationCard(item) {
   const previewFeatures = item.features.slice(0, 3);
-  const techPills = item.tech
+  const techList = Array.isArray(item.tech) ? item.tech : [];
+  const techPills = techList
     .map(
       (t) => `
         <span class="tech-pill">
@@ -518,13 +565,18 @@ function renderCreationCard(item) {
         <div class="creation-summary">
           <div class="creation-meta-row">
             <span class="creation-label">${escapeHtml(item.label)}</span>
+            ${item.type ? `<span class="creation-type-pill">${escapeHtml(item.type)}</span>` : ''}
           </div>
           <h3 class="creation-name">${escapeHtml(item.name)}</h3>
           <p class="creation-oneline">${escapeHtml(item.oneLine)}</p>
 
-          <div class="creation-tech-row" aria-label="${escapeHtml(item.name)} technologies">
-            ${techPills}
-          </div>
+          ${
+            techPills
+              ? `<div class="creation-tech-row" aria-label="${escapeHtml(item.name)} technologies">
+                  ${techPills}
+                </div>`
+              : ''
+          }
 
           <ul class="creation-key-list" aria-label="Key features of ${escapeHtml(item.name)}">
             ${keyFeaturesMarkup}

@@ -102,8 +102,8 @@ export function initMiniTerminal(data) {
             'Available commands:',
             '  help      — list commands',
             '  about     — who I am',
-            '  skills    — core skills &amp; Smriti tech stack',
-            '  projects  — creations (Smriti, Mera Udhaar)',
+            '  skills    — languages, web, mobile, data & tools',
+            '  projects  — creations (Smriti, Mera Udhaar, Coach)',
             '  contact   — links &amp; contact section',
             '  clear     — clear terminal output',
             '  exit      — close terminal'
@@ -116,17 +116,21 @@ export function initMiniTerminal(data) {
         };
 
       case 'skills': {
-        const core = data.skills.core.map((s) => `- ${s.name} (${s.note})`).join('\n');
-        const stack = data.skills.projectStack.map((t) => t.name).join(', ');
-        return {
-          html: `Core skills:\n${escapeHtml(core)}\n\nUsed in Smriti:\n${escapeHtml(stack)}`
-        };
+        const groups = data.skills.groups || [];
+        const lines = groups.map(
+          (g) =>
+            `${escapeHtml(g.title)}:\n  ${escapeHtml(g.items.map((item) => item.name).join(', '))}`
+        );
+        return { html: lines.join('\n\n') };
       }
 
       case 'projects': {
         const items = data.creations?.items || [];
         const blocks = items.map((p) => {
           const lines = [`${escapeHtml(p.name)} — ${escapeHtml(p.label)}`];
+          if (p.type) {
+            lines.push(`  Type: ${escapeHtml(p.type)}`);
+          }
           if (isFilled(p.codeUrl)) {
             lines.push(
               `  Code: <a href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.codeUrl)}</a>`
@@ -146,7 +150,9 @@ export function initMiniTerminal(data) {
             lines.push(`  Built by: ${escapeHtml(p.team.name)} (Lead: ${escapeHtml(p.team.leader)})`);
             lines.push(`  Members:  ${escapeHtml(p.team.members.join(', '))}`);
           }
-          lines.push(`  Tech: ${escapeHtml(p.tech.map((t) => t.name).join(', '))}`);
+          if (Array.isArray(p.tech) && p.tech.length > 0) {
+            lines.push(`  Tech: ${escapeHtml(p.tech.map((t) => t.name).join(', '))}`);
+          }
           return lines.join('\n');
         });
         blocks.push('<a href="#creations" id="term-jump-creations">Jump to Creations section</a>');

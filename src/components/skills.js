@@ -2,31 +2,34 @@ import { escapeHtml } from '../utils/helpers.js';
 import { renderIcon } from './icons.js';
 
 export function renderSkills(skills) {
-  const coreRows = skills.core
-    .map(
-      (skill) => `
-        <li class="skill-core-row">
-          <div class="icon-tile icon-tile--${escapeHtml(skill.tint || 'sage')}">
-            ${renderIcon(skill.icon, skill.iconSource)}
-          </div>
-          <div>
-            <h3 class="skill-core-name">${escapeHtml(skill.name)}</h3>
-            <p class="skill-core-note">${escapeHtml(skill.note)}</p>
-          </div>
-        </li>
-      `
-    )
-    .join('');
+  const groups = skills.groups || [];
+  const groupCards = groups
+    .map((group) => {
+      const tiles = group.items
+        .map(
+          (item) => `
+            <li class="skill-tile">
+              <span class="icon-tile icon-tile--${escapeHtml(item.tint || 'sage')} skill-tile-icon">
+                ${renderIcon(item.icon, item.iconSource)}
+              </span>
+              <div class="skill-tile-text">
+                <span class="skill-tile-name">${escapeHtml(item.name)}</span>
+                ${item.note ? `<span class="skill-tile-note">${escapeHtml(item.note)}</span>` : ''}
+              </div>
+            </li>
+          `
+        )
+        .join('');
 
-  const stackChips = skills.projectStack
-    .map(
-      (tool) => `
-        <span class="skill-chip">
-          ${renderIcon(tool.icon, tool.iconSource)}
-          <span>${escapeHtml(tool.name)}</span>
-        </span>
-      `
-    )
+      const wideClass = group.items.length >= 5 ? ' skills-group-card--wide' : '';
+
+      return `
+        <div class="tactile-card skills-group-card${wideClass} reveal">
+          <h3 class="skills-zone-label">${escapeHtml(group.title)}</h3>
+          <ul class="skills-tile-grid">${tiles}</ul>
+        </div>
+      `;
+    })
     .join('');
 
   return `
@@ -40,21 +43,8 @@ export function renderSkills(skills) {
           <p class="section-subtitle">${escapeHtml(skills.subtitle)}</p>
         </div>
 
-        <div class="skills-bento">
-          <div class="tactile-card skills-core-card reveal">
-            <h3 class="skills-zone-label">Core skills</h3>
-            <ul class="skills-core-list">${coreRows}</ul>
-          </div>
-
-          <div class="skills-stack-panel reveal">
-            <div>
-              <h3 class="skills-zone-label">${escapeHtml(skills.projectStackNote)}</h3>
-              <p class="skills-stack-copy">
-                Tools my team VISION and I used while building Smriti, from frontend to hosting
-              </p>
-            </div>
-            <div class="skills-chip-wrap">${stackChips}</div>
-          </div>
+        <div class="skills-groups-grid">
+          ${groupCards}
         </div>
       </div>
     </section>
